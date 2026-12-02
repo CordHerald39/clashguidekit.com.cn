@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clash 梯子免费测速 - 节点延迟/DNS 污染/丢包一键诊断</title>
+<meta name="description" content="Clash 梯子免费测速页提供链路诊断：本地出口、DNS 污染、中转握手、节点延迟与丢包抖动检测，并给出选路与 TUN 模式建议。">
+<meta name="keywords" content="clash测速,clash延迟测试,节点测速,dns污染检测,clash丢包">
+<meta name="author" content="Clash 梯子官网">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="revisit-after" content="2 days">
+<link rel="canonical" href="https://clashguidekit.com.cn/speedtest/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clash 梯子官网">
+<meta property="og:title" content="Clash 梯子免费测速 - 节点延迟/DNS 污染/丢包一键诊断">
+<meta property="og:description" content="Clash 梯子免费测速页提供链路诊断：本地出口、DNS 污染、中转握手、节点延迟与丢包抖动检测，并给出选路与 TUN 模式建议。">
+<meta property="og:url" content="https://clashguidekit.com.cn/speedtest/">
+<meta property="og:image" content="https://clashguidekit.com.cn/assets/ad-popup.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Clash 梯子免费测速 - 节点延迟/DNS 污染/丢包一键诊断">
+<meta name="twitter:description" content="Clash 梯子免费测速页提供链路诊断：本地出口、DNS 污染、中转握手、节点延迟与丢包抖动检测，并给出选路与 TUN 模式建议。">
+<meta name="theme-color" content="#0a1a30">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preload" as="style" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://clashguidekit.com.cn/"}, {"@type": "ListItem", "position": 2, "name": "免费测速", "item": "https://clashguidekit.com.cn/speedtest/"}]}</script>
+</head>
+<body class="page-speedtest-">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<a id="top"></a>
+<header class="site-head">
+  <div class="top-ad-bar" role="complementary" aria-label="站点公告广告">
+    <span class="ad-tag">广告</span>
+    <p class="top-ad-text">【限时】新用户注册即送 <b>3 天 Clash 梯子会员</b> + 2GB 试用流量，1,500+ 三网优选专线，海外网站 / 游戏 / 流媒体一站直连。</p>
+    <a class="top-ad-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费领取试用</a>
+    <button class="top-ad-close" type="button" aria-label="关闭公告栏">×</button>
+  </div>
+<nav class="nav" aria-label="主导航"><div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="Clash 梯子官网首页"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">Clash 梯子<i>Clash Guide Kit</i></span></a>
+    <div class="nav-links" id="navLinks"><a href="/">首页</a><a href="/download/">下载中心</a><a href="/features/">功能特性</a><a href="/pricing/">资费套餐</a><a href="/speedtest/" aria-current="page">免费测速</a><a href="/status/">节点状态</a><a href="/guide/">使用教程</a><a href="/news/">资讯</a><a href="/support/">帮助中心</a><a href="/about/">关于我们</a></div>
+    <a class="nav-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+    <button class="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  </div></nav></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><h1>Clash 梯子免费测速 · 链路诊断与延迟检测</h1><p>检测本地出口、DNS 污染、中转握手与目标节点延迟，给出可执行的选路建议。</p></div></section><p class="crumb wrap"><a href="/">首页</a> › <span>免费测速</span></p>
+<section class="section"><div class="wrap">
+  <div class="card" style="max-width:820px">
+    <h3>一键链路诊断（示例输出）</h3>
+    <p>诊断会依次检查：本地出口 IP 与运营商 → DNS 解析与污染 → 中转网关握手 → 目标节点往返延迟 → 丢包与抖动。</p>
+    <p><button class="btn btn-primary" id="stRun" type="button">开始诊断</button></p>
+    <div class="table-wrap" style="margin:12px 0"><table>
+      <thead><tr><th>诊断进度</th></tr></thead>
+      <tbody><tr><td><div style="height:10px;background:var(--soft);border-radius:999px;overflow:hidden">
+      <div id="stBar" style="height:10px;width:0;background:linear-gradient(90deg,var(--hot),var(--hot2))"></div></div></td></tr></tbody>
+    </table></div>
+    <pre id="stOut" class="prose" style="white-space:pre-wrap;background:var(--soft);padding:14px;border-radius:12px;
+    border:1px solid var(--line);margin:0">点击「开始诊断」查看结果。</pre>
+  </div>
+  <h2>测速参考标准</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>指标</th><th>优秀</th><th>可用</th><th>建议换节点</th></tr></thead>
+    <tbody>
+      <tr><td>国内 → 香港延迟</td><td class="ok">&lt; 40 ms</td><td>40–70 ms</td><td class="warn">&gt; 90 ms</td></tr>
+      <tr><td>国内 → 日本延迟</td><td class="ok">&lt; 60 ms</td><td>60–100 ms</td><td class="warn">&gt; 130 ms</td></tr>
+      <tr><td>晚高峰丢包率</td><td class="ok">0.00%</td><td>&lt; 1%</td><td class="warn">&gt; 3%</td></tr>
+      <tr><td>抖动（Jitter）</td><td class="ok">&lt; 5 ms</td><td>5–15 ms</td><td class="warn">&gt; 20 ms</td></tr>
+    </tbody></table></div>
+  <p class="note info">测速结果受本地网络与运营商影响。若全站延迟偏高，请按<a href="/support/connect/">连不上处理</a>
+  与<a href="/support/slow/">延迟优化</a>指引排查。</p>
+  
+<div class="ad-box ad-banner" role="complementary" aria-label="展示广告">
+    <span class="ad-tag">广告</span>
+    <a class="ad-creative" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+      <img loading="lazy" decoding="async" src="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐横幅广告" width="1200" height="300" referrerpolicy="no-referrer">
+      <span class="ad-copy"><b>Clash 机场推荐 · 与本站同源线路</b><i>三网优选 / 原生 IP / 24 小时客服，注册即送 3 天体验时长</i><em class="ad-cta">前往下载 →</em></span>
+    </a>
+  </div>
+
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <p class="col-title">Clash 梯子官网 · Clash Guide Kit</p>
+        <p>本站是面向中文用户的 Clash 梯子 / Clash 机场选型与配置资料站：汇总 Clash Meta（mihomo）、Clash Verge Rev、FlClash、Karing 等开源内核客户端的全平台下载、节点测速、订阅管理与排障教程，并推荐三网优选 / 原生 IP 的付费机场线路。</p>
+        <p class="small">客服电话：400-826-9158<br>客服邮箱：<a href="mailto:support@clashguidekit.com.cn">support@clashguidekit.com.cn</a></p>
+      </div>
+      <div><p class="col-title">产品</p><ul>
+        <li><a href="/download/">全平台下载</a></li>
+        <li><a href="/features/">功能特性</a></li>
+        <li><a href="/pricing/">资费套餐</a></li>
+        <li><a href="/speedtest/">免费测速</a></li>
+        <li><a href="/status/">节点状态</a></li>
+        </ul></div>
+      <div><p class="col-title">支持</p><ul>
+        <li><a href="/guide/">新手教程</a></li>
+        <li><a href="/support/">帮助中心</a></li>
+        <li><a href="/support/connect/">连不上处理</a></li>
+        <li><a href="/support/refund/">退款政策</a></li>
+        <li><a href="/contact/">联系我们</a></li>
+        </ul></div>
+      <div><p class="col-title">关于</p><ul>
+        <li><a href="/about/">关于我们</a></li>
+        <li><a href="/reviews/">用户评价</a></li>
+        <li><a href="/news/">资讯中心</a></li>
+        <li><a href="/legal/terms/">服务条款</a></li>
+        <li><a href="/legal/privacy/">隐私政策</a></li>
+        </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Clash 梯子官网 clashguidekit.com.cn · 本站为技术资料的示例演示站点，页面数据均为演示用途</span>
+      <span><a href="/sitemap.xml">网站地图</a> · <a href="/robots.txt">robots</a> · <a href="/legal/terms/">条款</a> · <a href="/legal/privacy/">隐私</a></span>
+    </div>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="回到顶部">↑</button>
+
+<div class="float-ad" role="complementary" aria-label="悬浮广告">
+    <button class="float-ad-close" type="button" aria-label="关闭悬浮广告">×</button>
+    <a class="float-ad-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+      <span class="float-ad-tag">广告</span>
+      <b>Clash 梯子 · 限时 3 天免费</b>
+      <i>注册即送专线会员 + 2GB 流量 →</i>
+    </a>
+  </div>
+
+<div class="popup-mask" aria-hidden="true"></div>
+  <div class="popup-ad" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-hidden="true">
+    <div class="popup-content" role="document">
+      <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+      <span class="popup-ad-label">广告</span>
+      <div class="popup-stack">
+        <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+          <img class="popup-image" src="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐广告" width="1200" height="300" decoding="async" fetchpriority="high" referrerpolicy="no-referrer">
+        </a>
+        <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+      </div>
+      <p class="popup-ad-foot">广告内容为第三方赞助推广，关闭按钮（×）可随时收起，不影响本页浏览。</p>
+    </div>
+  </div>
+<script src="/assets/main.js" defer></script>
+</body>
+</html>

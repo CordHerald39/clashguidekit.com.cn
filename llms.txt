@@ -1,0 +1,17 @@
+# Clash 梯子官网（clashguidekit.com.cn）
+
+> 面向中文用户的 Clash 客户端选型与配置资料站。所有页面数据均为演示用途。
+
+## 主要页面
+- 首页: https://clashguidekit.com.cn/
+- 下载中心: https://clashguidekit.com.cn/download/
+- 功能特性: https://clashguidekit.com.cn/features/
+- 资费套餐: https://clashguidekit.com.cn/pricing/
+- 免费测速: https://clashguidekit.com.cn/speedtest/
+- 节点状态: https://clashguidekit.com.cn/status/
+- 使用教程: https://clashguidekit.com.cn/guide/
+- 帮助中心: https://clashguidekit.com.cn/support/
+- 资讯中心: https://clashguidekit.com.cn/news/
+- 联系我们: https://clashguidekit.com.cn/contact/
+- 服务条款: https://clashguidekit.com.cn/legal/terms/
+- 隐私政策: https://clashguidekit.com.cn/legal/privacy/

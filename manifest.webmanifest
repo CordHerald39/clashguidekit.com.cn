@@ -1,0 +1,16 @@
+{
+  "name": "Clash 梯子官网 - Clash 梯子官网",
+  "short_name": "Clash Guide Kit",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b57d0",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
